@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class = "js-container"></h1>
+    <script src = "https://unpkg.com/supersimpledev@3.2.1/react.js"></script>
+    <script src = "https://unpkg.com/supersimpledev@8.6.4/react-dom.js"></script>
+    <script src = "https://unpkg.com/supersimpledev@8.6.4/babel.js"></script>
+    <script type="text/babel">
+        var NAME = "Ngoc Toan"
+        const productCost = 10 + 8 * 2;
+        const div = (
+            <div>
+                <p>Cotton socks</p>
+                <p>Price: ${productCost}</p>
+                <button>Add to Cart</button>
+            </div>
+        );
+        console.log("Total cost:", productCost);
+        const container = document.querySelector(".js-container");
+        ReactDOM.createRoot(container).render(div)
+    </script>
+</body> 
+</html>

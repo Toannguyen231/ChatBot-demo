@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1 class="js-container"></h1>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/babel.js"></script>
+    <script type="text/babel">
+        function ChatInput() {
+            return (
+                <>
+                    <input
+                        placeholder="Send a messenger to Chatbot"
+                        size="30"></input>
+                    <button>Send</button>
+                </>
+            );
+        }
+
+        // function ChatMessage({ message, sender }) {
+        //     // const message =  props.message;
+        //     // const sender = props.sender;
+        //     // const {message, render} = props;
+        //     // if(sender === "user") {
+        //     return (
+        //         <div>
+        //             {sender == "robot" && (
+        //                 <img class="avt" src="robot" alt="robot" />
+        //             )}
+        //             {message}
+        //             {sender == "user" && (
+        //                 <img class="avt" src="user.png" alt="user" />
+        //             )}
+        //         </div >
+        //     );
+        // }
+
+        function ChatMessage(props) {
+            // const message = props.message;
+            // const sender = props.sender;
+            const { message, sender } = props;
+            if (props.sender === "robot") {
+                return (
+                    <div>
+                        <img className="avt" src="robot.png" alt="user" />
+                        {props.message}
+                    </div >
+                );
+            }
+            if (props.sender === "user") {
+                return (
+                    <div>
+                        {props.message}
+                        <img className="avt" src="user.png" alt="robot" />
+                    </div >
+                );
+            }
+        }
+
+        function ChatMessages() {
+            const array = React.useState([{
+                message: "hello Chatbot",
+                sender: "user",
+                id: "id1"
+            }, {
+                message: "Hello! How can I help you?",
+                sender: "robot",
+                id: "id2"
+            }, {
+                message: "Can you get me todays date?",
+                sender: "user",
+                id: "id3"
+            }, {
+                message: "Today is October 21",
+                sender: "robot",
+                id: "id4"
+            }]);
+
+            const chatMessages = array[0];
+            const setChatMessages = array[1]
+
+            function SendMessage() {
+                setChatMessages([
+                    ...chatMessages,
+                    {
+                        message: "New message",
+                        sender: "user",
+                        id: crypto.randomUUID()
+                    }
+                ]);
+            }
+
+            return (
+                <>
+                    <button onClick={SendMessage}>SendMessage</button>
+                    {
+                        chatMessages.map((chatMessage) => {
+                            return (
+                                <ChatMessage
+                                    message={chatMessage.message}
+                                    sender={chatMessage.sender}
+                                    key={chatMessage.id}
+                                />);
+                        })
+                    }
+                </>
+            );
+        }
+
+        function App() {
+            return (
+                <>
+                    <ChatInput />
+                    <ChatMessages />
+                </>
+            );
+        }
+
+        const container = document.querySelector(".js-container");
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+</body>
+
+</html>
