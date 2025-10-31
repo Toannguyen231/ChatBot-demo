@@ -14,16 +14,16 @@
     <script src="https://unpkg.com/supersimpledev@8.6.4/react-dom.js"></script>
     <script src="https://unpkg.com/supersimpledev@8.6.4/babel.js"></script>
     <script type="text/babel">
-        function ChatInput() {
-            return (
-                <>
-                    <input
-                        placeholder="Send a messenger to Chatbot"
-                        size="30"></input>
-                    <button>Send</button>
-                </>
-            );
-        }
+        // function ChatInput() {
+        //     return (
+        //         <>
+        //             <input onSubmit={saveInput}
+        //                 placeholder="Send a messenger to Chatbot"
+        //                 size="30"></input>
+        //             <button>Send</button>
+        //         </>
+        //     );
+        // }
 
         // function ChatMessage({ message, sender }) {
         //     // const message =  props.message;
@@ -65,8 +65,87 @@
             }
         }
 
-        function ChatMessages() {
-            const array = React.useState([{
+        function ChatMessages({ chatMessages, setChatMessages }) {
+
+            // function SendMessage() {
+            //     setChatMessages([
+            //         ...chatMessages,
+            //         {
+            //             message: chatMessages,
+            //             sender: "user",
+            //             id: crypto.randomUUID()
+            //         }
+            //     ]);
+            // }
+
+            return (
+                <>
+                    {
+                        chatMessages.map((chatMessage) => {
+                            return (
+                                <ChatMessage
+                                    message={chatMessage.message}
+                                    sender={chatMessage.sender}
+                                    key={chatMessage.id}
+                                />);
+                        })
+                    }
+                </>
+            );
+        }
+
+        function ChatInput({ chatMessages, setChatMessages }) {
+            const [inputText, setInputText] = React.useState("");
+
+            function saveInput(event) {
+                setInputText(event.target.value);
+            }
+
+            function SendMessage() {
+                setChatMessages([
+                    ...chatMessages,
+                    {
+                        message: inputText,
+                        sender: "user",
+                        id: crypto.randomUUID()
+                    }
+                ]);
+            }
+
+            return (
+                <>
+                    <input
+                        type="text"
+                        placeholder="ChatInput"
+                        size="30"
+                        value={inputText}
+                        onChange={saveInput}
+                    />
+
+                    <button onClick={SendMessage}>Send</button>
+                </>
+            );
+        }
+
+        // function CountClick() {
+        //     const [count, setCount] = React.useState(0)
+
+        //     // const [count, setCount] = click;
+
+        //     function dem() {
+        //         setCount(count + 1);
+        //     }
+
+        //     return (
+        //         <>
+        //             <button onClick={dem}> Click Count</button>
+        //             <p>Số lượt bạn đã bấm {count}</p>
+        //         </>
+        //     );
+        // }
+
+        function App() {
+            const [chatMessages, setChatMessages] = React.useState([{
                 message: "hello Chatbot",
                 sender: "user",
                 id: "id1"
@@ -84,42 +163,19 @@
                 id: "id4"
             }]);
 
-            const chatMessages = array[0];
-            const setChatMessages = array[1]
-
-            function SendMessage() {
-                setChatMessages([
-                    ...chatMessages,
-                    {
-                        message: "New message",
-                        sender: "user",
-                        id: crypto.randomUUID()
-                    }
-                ]);
-            }
-
+            // const [chatMessages, setChatMessages] = array;
+            // const chatMessages = array[0];
+            // const setChatMessages = array[1]
             return (
                 <>
-                    <button onClick={SendMessage}>SendMessage</button>
-                    {
-                        chatMessages.map((chatMessage) => {
-                            return (
-                                <ChatMessage
-                                    message={chatMessage.message}
-                                    sender={chatMessage.sender}
-                                    key={chatMessage.id}
-                                />);
-                        })
-                    }
-                </>
-            );
-        }
-
-        function App() {
-            return (
-                <>
-                    <ChatInput />
-                    <ChatMessages />
+                    <ChatInput
+                        chatMessages={chatMessages}
+                        setChatMessages={setChatMessages}
+                    />
+                    <ChatMessages
+                        chatMessages={chatMessages}
+                        setChatMessages={setChatMessages}
+                    />
                 </>
             );
         }
